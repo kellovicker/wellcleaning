@@ -48,29 +48,49 @@ const Home = () => {
   const [current, setCurrent] = useState(0);
   const [fade, setFade] = useState(false);
 
+  // useEffect(() => {
+  //   const timer = setInterval(() => {
+  //     nextSlide();
+  //   }, 3000);
+  
+  //   return () => clearInterval(timer);
+  // }, [nextSlide]);
+  
+
+  // const nextSlide = React.useCallback(() => {
+  //   setFade(true);
+  //   setTimeout(() => {
+  //     setCurrent((prev) => (prev + 1) % slides.length);
+  //     setFade(false);
+  //   }, 100);
+  // }, [slides.length, setCurrent]);   // <-- added setCurrent
+  
+  
+  const prevSlide = React.useCallback(() => {
+    setFade(true);
+    setTimeout(() => {
+      setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
+      setFade(false);
+    }, 100);
+  }, [slides.length, setCurrent]);   // <-- added setCurrent
+  
+  const nextSlide = React.useCallback(() => {
+    setFade(true);
+    setTimeout(() => {
+      setCurrent((prev) => (prev + 1) % slides.length);
+      setFade(false);
+    }, 100);
+  }, [slides.length]);
+  
+  
   useEffect(() => {
     const timer = setInterval(() => {
       nextSlide();
     }, 3000);
+  
     return () => clearInterval(timer);
-  }, [current]);
-
- const nextSlide = React.useCallback(() => {
-  setFade(true);
-  setTimeout(() => {
-    setCurrent((prev) => (prev + 1) % slides.length);
-    setFade(false);
-  }, 100);
-}, [slides.length]);
-
-
-const prevSlide = React.useCallback(() => {
-  setFade(true);
-  setTimeout(() => {
-    setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
-    setFade(false);
-  }, 100);
-}, [slides.length]);
+  }, [nextSlide]);
+  
 
 
   
