@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import Navbar from '../../componenets/Navbar'
 import bgImage from '../../Images/fish2.jpeg'
 import Project_img from '../../Images/fishing.jpeg'
@@ -7,6 +7,8 @@ import { Link } from 'react-router-dom'
 import Footer from '../../componenets/Footer'
 import { FiArrowUpRight } from 'react-icons/fi'
 import { BsArrowLeft, BsArrowRight } from 'react-icons/bs'
+import WOW from "wowjs";
+import "animate.css";
 
 
 
@@ -29,6 +31,12 @@ const Fishing = () => {
   const images = [
     Project_img, Project_img2, bgImage
   ];
+
+  useEffect(() => {
+    new WOW.WOW({
+      live: false
+    }).init();
+    }, []);
 
   return (
     <div>
