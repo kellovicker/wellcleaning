@@ -4,28 +4,50 @@ import TopNav from "./TopNav";
 import Logo from "../Images/logo.png";
 import { FiArrowUpRight } from "react-icons/fi";
 
+
+
+
+export const menuItems = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+  { name: "Services", path: "/services" },
+  { name: "Projects", path: "/projects" },
+];
+
+
+
+
+
 const Navbar = () => {
   const location = useLocation();
   const [active, setActive] = useState("Home");
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Only these 4 should show indicator
-  const menuItems = [
-    { name: "Home", path: "/" },
-    { name: "About", path: "/about" },
-    { name: "Services", path: "/services" },
-    { name: "Projects", path: "/projects" },
-  ];
+  // const menuItems = [
+  //   { name: "Home", path: "/" },
+  //   { name: "About", path: "/about" },
+  //   { name: "Services", path: "/services" },
+  //   { name: "Projects", path: "/projects" },
+  // ];
 
   // Auto-detect active page
-  useEffect(() => {
-    const found = menuItems.find((item) => item.path === location.pathname);
-    if (found) {
-      setActive(found.name); // indicator stays on last valid menu item
-    } else {
-      setActive(""); // hide indicator on pages like contact/subpages
-    }
-  }, [location.pathname]);
+  // useEffect(() => {
+  //   const found = menuItems.find((item) => item.path === location.pathname);
+  
+  //   setActive(found ? found.name : "");
+  // }, [location.pathname, menuItems]);
+
+
+  // ⬅️ put this ABOVE your component
+
+
+// inside Navbar component:
+useEffect(() => {
+  const found = menuItems.find((item) => item.path === location.pathname);
+  setActive(found ? found.name : "");
+}, [location.pathname]);
+
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
 
